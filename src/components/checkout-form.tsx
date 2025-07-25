@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Wallet } from "lucide-react";
+import { ShoppingBag, Wallet } from "lucide-react";
 
 declare global {
   interface Window {
@@ -39,9 +39,12 @@ export function CheckoutForm() {
   }
 
   return (
-    <Card className="w-full">
+    <Card className="w-full border-primary/50">
       <CardHeader>
-        <CardTitle className="text-2xl">Completa tus datos para comprar</CardTitle>
+        <div className="flex items-center gap-3 mb-2">
+            <ShoppingBag className="w-7 h-7 text-primary"/>
+            <CardTitle className="text-2xl text-primary">Completa tus datos para comprar</CardTitle>
+        </div>
         <CardDescription>Recibirás el acceso a la App en tu correo electrónico.</CardDescription>
       </CardHeader>
       <CardContent>

@@ -32,8 +32,9 @@ export default function Home() {
         <div className="w-full lg:w-2/5 order-1 lg:order-1 space-y-8">
           <PriceCard />
         </div>
-        <div className="w-full lg:w-3/5 order-2 lg:order-2">
+        <div className="w-full lg:w-3/5 order-2 lg:order-2 space-y-8">
           <CheckoutForm />
+          <Testimonials />
         </div>
       </div>
     </div>

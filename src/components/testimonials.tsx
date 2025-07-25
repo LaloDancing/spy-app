@@ -1,5 +1,5 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Star } from 'lucide-react';
 
 const testimonialsData = [
@@ -29,28 +29,28 @@ const testimonialsData = [
 export function Testimonials() {
   return (
     <section>
-      <h2 className="text-3xl font-bold text-center mb-6">Testimonios de Clientes</h2>
-      <div className="space-y-4">
+      <h2 className="text-3xl font-bold text-center mb-8 text-foreground">Lo que dicen nuestros clientes</h2>
+      <div className="grid grid-cols-1 md:grid-cols-1 gap-6">
         {testimonialsData.map((testimonial, index) => (
-          <Card key={index} className="bg-card">
+          <Card key={index} className="bg-card border-primary/20">
             <CardHeader>
               <div className="flex items-center gap-4">
-                <Avatar>
+                <Avatar className="w-12 h-12">
                   <AvatarImage src={testimonial.avatar} alt={testimonial.name} />
                   <AvatarFallback>{testimonial.name.charAt(0)}</AvatarFallback>
                 </Avatar>
                 <div>
-                  <p className="font-semibold text-card-foreground">{testimonial.name}</p>
-                  <div className="flex">
+                  <p className="font-semibold text-card-foreground text-lg">{testimonial.name}</p>
+                  <div className="flex mt-1">
                     {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+                      <Star key={i} className="h-5 w-5 fill-yellow-400 text-yellow-400" />
                     ))}
                   </div>
                 </div>
               </div>
             </CardHeader>
             <CardContent>
-              <p className="font-semibold italic text-card-foreground">"{testimonial.title}"</p>
+              <p className="font-semibold italic text-primary">"{testimonial.title}"</p>
               <p className="text-muted-foreground mt-2">{testimonial.content}</p>
             </CardContent>
           </Card>
