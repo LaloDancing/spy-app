@@ -24,6 +24,20 @@ const testimonialsData = [
     content: "ufff... no me imagine que la app funcionaba asi... la verdad quede helada con lo que me entere",
     rating: 5,
   },
+  {
+    name: "Raul V.",
+    avatar: "https://controlchat.site/whatspy-4/images/hombre.jpg",
+    title: "increible lo que puede hacer la inteligencia artificial",
+    content: "descargue la app ayer y ya la use, increible lo que puede hacer la inteligencia artificial",
+    rating: 5,
+  },
+  {
+    name: "Laura L.",
+    avatar: "https://controlchat.site/whatspy-4/images/mujer.jpg",
+    title: "gracias por abrirme los ojos..",
+    content: "tenia dudas de que mi ex pareja me enganaba y con esta app pude confirmar, gracias por abrirme los ojos..",
+    rating: 5,
+  },
 ];
 
 export function Testimonials() {
