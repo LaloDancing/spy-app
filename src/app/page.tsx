@@ -2,7 +2,6 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { PlayCircle } from "lucide-react";
 import { CheckoutForm } from "@/components/checkout-form";
 import { PriceCard } from "@/components/price-card";
-import { Testimonials } from "@/components/testimonials";
 
 export default function Home() {
   return (
@@ -29,12 +28,11 @@ export default function Home() {
       </div>
 
       <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 mt-12">
-        <div className="w-full lg:w-3/5 order-2 lg:order-1">
-          <CheckoutForm />
-        </div>
-        <div className="w-full lg:w-2/5 order-1 lg:order-2 space-y-8">
+        <div className="w-full lg:w-2/5 order-1 lg:order-1 space-y-8">
           <PriceCard />
-          <Testimonials />
+        </div>
+        <div className="w-full lg:w-3/5 order-2 lg:order-2">
+          <CheckoutForm />
         </div>
       </div>
     </div>
