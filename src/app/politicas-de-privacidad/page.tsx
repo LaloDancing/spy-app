@@ -1,7 +1,17 @@
+
+'use client';
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { FileText } from "lucide-react";
+import { useEffect, useState } from "react";
 
 export default function PoliticasDePrivacidadPage() {
+  const [lastUpdated, setLastUpdated] = useState('');
+
+  useEffect(() => {
+    setLastUpdated(new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' }));
+  }, []);
+
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <Card className="max-w-3xl mx-auto">
@@ -12,7 +22,7 @@ export default function PoliticasDePrivacidadPage() {
           </div>
         </CardHeader>
         <CardContent className="space-y-4 text-muted-foreground prose">
-          <p>Última actualización: {new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+          <p>Última actualización: {lastUpdated}</p>
           <p>
             Bienvenido a Insight Now. Respetamos tu privacidad y estamos comprometidos a proteger tus datos personales. Esta política de privacidad te informará sobre cómo cuidamos tus datos personales cuando visitas nuestro sitio web (independientemente de dónde lo visites) y te informará sobre tus derechos de privacidad y cómo la ley te protege.
           </p>
