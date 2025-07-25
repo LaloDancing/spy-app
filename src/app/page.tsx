@@ -2,6 +2,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { PlayCircle } from "lucide-react";
 import { CheckoutForm } from "@/components/checkout-form";
 import { PriceCard } from "@/components/price-card";
+import { Testimonials } from "@/components/testimonials";
 
 export default function Home() {
   return (
