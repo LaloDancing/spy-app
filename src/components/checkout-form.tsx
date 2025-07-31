@@ -91,7 +91,7 @@ export function CheckoutForm() {
                 </FormItem>
               )}
             />
-             <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 text-lg">
+             <Button type="submit" className="w-full bg-[#4887A3] hover:bg-[#4887A3]/90 text-white font-bold py-3 text-lg">
                 <Wallet className="mr-2 h-6 w-6" />
                 Comprar con Mercado Pago
               </Button>
@@ -101,5 +101,3 @@ export function CheckoutForm() {
     </Card>
   );
 }
-
-    
