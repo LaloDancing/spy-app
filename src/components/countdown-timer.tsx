@@ -5,27 +5,35 @@ import { useState, useEffect } from 'react';
 import { Timer } from 'lucide-react';
 
 export function CountdownTimer() {
-  const initialMinutes = 11;
+  const initialHours = 11;
+  const initialMinutes = 59;
   const initialSeconds = 59;
-  const [minutes, setMinutes] = useState(initialMinutes);
-  const [seconds, setSeconds] = useState(initialSeconds);
+
+  const [timeLeft, setTimeLeft] = useState({
+    hours: initialHours,
+    minutes: initialMinutes,
+    seconds: initialSeconds,
+  });
 
   useEffect(() => {
     const countdown = setInterval(() => {
-      if (seconds > 0) {
-        setSeconds(seconds - 1);
-      }
-      if (seconds === 0) {
-        if (minutes === 0) {
-          clearInterval(countdown);
-        } else {
-          setMinutes(minutes - 1);
-          setSeconds(59);
+      setTimeLeft(prevTime => {
+        if (prevTime.seconds > 0) {
+          return { ...prevTime, seconds: prevTime.seconds - 1 };
         }
-      }
+        if (prevTime.minutes > 0) {
+          return { ...prevTime, minutes: prevTime.minutes - 1, seconds: 59 };
+        }
+        if (prevTime.hours > 0) {
+          return { hours: prevTime.hours - 1, minutes: 59, seconds: 59 };
+        }
+        clearInterval(countdown);
+        return prevTime;
+      });
     }, 1000);
+
     return () => clearInterval(countdown);
-  }, [minutes, seconds]);
+  }, []);
 
   return (
     <div className="text-center text-white">
@@ -34,7 +42,7 @@ export function CountdownTimer() {
         <p className="font-bold text-lg">¡Oferta por tiempo limitado!</p>
       </div>
       <p className="text-2xl font-bold tracking-wider">
-        {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
+        {String(timeLeft.hours).padStart(2, '0')}:{String(timeLeft.minutes).padStart(2, '0')}:{String(timeLeft.seconds).padStart(2, '0')}
       </p>
     </div>
   );
