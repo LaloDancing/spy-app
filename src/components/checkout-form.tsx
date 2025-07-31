@@ -33,18 +33,44 @@ export function CheckoutForm() {
   });
 
   useEffect(() => {
-    const button = document.querySelector('.mercadopago-button');
-    if (button) {
-      const handleClick = () => {
-        if (typeof window.fbq === 'function') {
-          window.fbq('track', 'InitiateCheckout');
-        }
-      };
-      button.addEventListener('click', handleClick);
-      return () => {
-        button.removeEventListener('click', handleClick);
-      };
+    const script = document.createElement('script');
+    script.src = "https://www.mercadopago.cl/integrations/v1/web-payment-checkout.js";
+    script.setAttribute('data-preference-id', '403935839-641a3803-5e82-400c-9118-60b389ea8e8f');
+    script.setAttribute('data-source', 'button');
+    
+    const container = document.getElementById('mercadopago-button-container');
+    if (container) {
+      container.appendChild(script);
     }
+    
+    const buttonObserver = new MutationObserver((mutationsList, observer) => {
+        for(const mutation of mutationsList) {
+            if (mutation.type === 'childList') {
+                const button = document.querySelector('.mercadopago-button');
+                if (button) {
+                    const handleClick = () => {
+                        if (typeof window.fbq === 'function') {
+                            window.fbq('track', 'InitiateCheckout');
+                        }
+                    };
+                    button.addEventListener('click', handleClick);
+                    observer.disconnect(); 
+                }
+            }
+        }
+    });
+
+    if (container) {
+        buttonObserver.observe(container, { childList: true, subtree: true });
+    }
+
+    return () => {
+      buttonObserver.disconnect();
+      const button = document.querySelector('.mercadopago-button');
+      if (button) {
+        button.removeEventListener('click', () => {});
+      }
+    };
   }, []);
 
   return (
@@ -98,10 +124,8 @@ export function CheckoutForm() {
                 </FormItem>
               )}
             />
-             <div className="flex justify-center">
-                 <Script src="https://www.mercadopago.cl/integrations/v1/web-payment-checkout.js"
-                    data-preference-id="403935839-641a3803-5e82-400c-9118-60b389ea8e8f" data-source="button">
-                </Script>
+             <div id="mercadopago-button-container" className="flex justify-center">
+                {/* El script de Mercado Pago se insertará aquí */}
             </div>
           </form>
         </Form>
