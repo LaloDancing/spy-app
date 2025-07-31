@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useForm } from "react-hook-form";
@@ -98,21 +99,21 @@ export function CheckoutForm() {
               />
                <Button type="submit" className="w-full bg-[#009EE3] hover:bg-[#009EE3]/90 text-white font-bold py-3 text-lg">
                   <Wallet className="mr-2 h-6 w-6" />
-                  Comprar con Mercado Pago
+                  Obtener Aplicación
                 </Button>
             </form>
           </Form>
+          <div className="mt-4">
+            <Image
+              src="https://controlchat.site/whatspy-4/images/socialproof.png"
+              alt="Social Proof"
+              width={500}
+              height={100}
+              className="mx-auto"
+            />
+          </div>
         </CardContent>
       </Card>
-      <div className="mt-4">
-        <Image
-          src="https://controlchat.site/whatspy-4/images/socialproof.png"
-          alt="Social Proof"
-          width={500}
-          height={100}
-          className="mx-auto"
-        />
-      </div>
     </>
   );
 }
