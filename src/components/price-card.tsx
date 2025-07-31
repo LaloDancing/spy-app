@@ -4,7 +4,7 @@ import { Check, Star } from 'lucide-react';
 
 export function PriceCard() {
   const features = [
-    "Acceso instantáneo e ilimitado a todas las funciones.",
+    "Recibes el acceso instantáneo e ilimitado a la Aplicación y todas sus funciones.",
     "Realiza un solo pago y olvídate de suscripciones mensuales.",
     "Tu satisfacción garantizada o te devolvemos tu dinero (7 días).",
     "Compra 100% segura y protegida con Mercado Pago."
@@ -14,7 +14,7 @@ export function PriceCard() {
     <Card className="border-primary border-2 shadow-xl flex flex-col">
       <CardHeader className="items-center text-center pb-4">
         <Badge className="w-fit bg-destructive text-destructive-foreground mb-4 font-bold py-1 px-3">-50% DCTO HOY</Badge>
-        <CardTitle className="text-3xl font-extrabold">Acceso de por Vida</CardTitle>
+        <CardTitle className="text-3xl font-extrabold">Luego de pagar recibes el acceso instantáneo a la Aplicación</CardTitle>
         <CardDescription className="text-base text-muted-foreground pt-2">Un único pago para desbloquear todo el potencial.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col flex-grow">

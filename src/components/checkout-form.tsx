@@ -3,11 +3,12 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ShoppingBag, Wallet } from "lucide-react";
+import { ShoppingBag } from "lucide-react";
+import Script from "next/script";
+import { useEffect } from "react";
 
 declare global {
   interface Window {
@@ -31,12 +32,20 @@ export function CheckoutForm() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    if (typeof window.fbq === 'function') {
-      window.fbq('track', 'InitiateCheckout');
+  useEffect(() => {
+    const button = document.querySelector('.mercadopago-button');
+    if (button) {
+      const handleClick = () => {
+        if (typeof window.fbq === 'function') {
+          window.fbq('track', 'InitiateCheckout');
+        }
+      };
+      button.addEventListener('click', handleClick);
+      return () => {
+        button.removeEventListener('click', handleClick);
+      };
     }
-    window.location.href = 'https://mpago.la/2tuJ8s9';
-  }
+  }, []);
 
   return (
     <Card className="w-full border-primary/50">
@@ -49,7 +58,7 @@ export function CheckoutForm() {
       </CardHeader>
       <CardContent>
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+          <form className="space-y-6">
             <FormField
               control={form.control}
               name="fullName"
@@ -89,9 +98,11 @@ export function CheckoutForm() {
                 </FormItem>
               )}
             />
-            <Button type="submit" className="w-full text-white bg-[#009EE3] hover:bg-[#008acd] transition-colors shadow-md" size="lg">
-              <Wallet className="mr-2 h-5 w-5" /> Comprar con Mercado Pago
-            </Button>
+             <div className="flex justify-center">
+                 <Script src="https://www.mercadopago.cl/integrations/v1/web-payment-checkout.js"
+                    data-preference-id="403935839-641a3803-5e82-400c-9118-60b389ea8e8f" data-source="button">
+                </Script>
+            </div>
           </form>
         </Form>
       </CardContent>
