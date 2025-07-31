@@ -47,7 +47,7 @@ export function CheckoutForm() {
             <ShoppingBag className="w-7 h-7 text-primary"/>
             <CardTitle className="text-2xl text-primary">Completa tus datos para comprar</CardTitle>
         </div>
-        <CardDescription>Una vez hecha la compra a traves de Mercado Pago, recibiras el acceso a la aplicacion a traves de tu correo electronico</CardDescription>
+        <CardDescription>Una vez hecha la compra a través de Mercado Pago, recibirás el acceso a la aplicación a través de tu correo electrónico.</CardDescription>
       </CardHeader>
       <CardContent>
         <Form {...form}>
