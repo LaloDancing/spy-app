@@ -22,7 +22,9 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet" />
-        <Script id="facebook-pixel">
+      </Head>
+      <body>
+        <Script id="facebook-pixel-sdk" strategy="afterInteractive">
           {`
             !function(f,b,e,v,n,t,s)
             {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -35,8 +37,6 @@ export default function RootLayout({
             fbq('init', '750099754110675');
           `}
         </Script>
-      </Head>
-      <body>
         <Header />
         <main className="flex-grow">
           {children}

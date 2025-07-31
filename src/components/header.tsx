@@ -8,7 +8,7 @@ export function Header() {
       <div className="container mx-auto flex flex-col sm:flex-row items-center justify-center py-4 gap-4">
         <Link href="/">
           <Image
-            src="https://controlchat.site/whatspy-4/images/WhatSpy-LogoPNG-WEBP.jpg"
+            src="https://controlchat.site/whatspy-4/images/WhatSpy-LogoPNG-WEBP.png"
             alt="WhatSpy Logo"
             width={80}
             height={80}
