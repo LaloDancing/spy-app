@@ -5,10 +5,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ShoppingBag } from "lucide-react";
-import Script from "next/script";
-import { useEffect } from "react";
+import { ShoppingBag, Wallet } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 declare global {
   interface Window {
@@ -23,6 +23,7 @@ const formSchema = z.object({
 });
 
 export function CheckoutForm() {
+  const router = useRouter();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -32,46 +33,12 @@ export function CheckoutForm() {
     },
   });
 
-  useEffect(() => {
-    const script = document.createElement('script');
-    script.src = "https://www.mercadopago.cl/integrations/v1/web-payment-checkout.js";
-    script.setAttribute('data-preference-id', '403935839-641a3803-5e82-400c-9118-60b389ea8e8f');
-    script.setAttribute('data-source', 'button');
-    
-    const container = document.getElementById('mercadopago-button-container');
-    if (container) {
-      container.appendChild(script);
+  const onSubmit = () => {
+    if (typeof window.fbq === 'function') {
+      window.fbq('track', 'InitiateCheckout');
     }
-    
-    const buttonObserver = new MutationObserver((mutationsList, observer) => {
-        for(const mutation of mutationsList) {
-            if (mutation.type === 'childList') {
-                const button = document.querySelector('.mercadopago-button');
-                if (button) {
-                    const handleClick = () => {
-                        if (typeof window.fbq === 'function') {
-                            window.fbq('track', 'InitiateCheckout');
-                        }
-                    };
-                    button.addEventListener('click', handleClick);
-                    observer.disconnect(); 
-                }
-            }
-        }
-    });
-
-    if (container) {
-        buttonObserver.observe(container, { childList: true, subtree: true });
-    }
-
-    return () => {
-      buttonObserver.disconnect();
-      const button = document.querySelector('.mercadopago-button');
-      if (button) {
-        button.removeEventListener('click', () => {});
-      }
-    };
-  }, []);
+    router.push('https://mpago.la/31ciGq9');
+  };
 
   return (
     <Card className="w-full border-primary/50">
@@ -84,7 +51,7 @@ export function CheckoutForm() {
       </CardHeader>
       <CardContent>
         <Form {...form}>
-          <form className="space-y-6">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
             <FormField
               control={form.control}
               name="fullName"
@@ -124,12 +91,15 @@ export function CheckoutForm() {
                 </FormItem>
               )}
             />
-             <div id="mercadopago-button-container" className="flex justify-center">
-                {/* El script de Mercado Pago se insertará aquí */}
-            </div>
+             <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 text-lg">
+                <Wallet className="mr-2 h-6 w-6" />
+                Comprar con Mercado Pago
+              </Button>
           </form>
         </Form>
       </CardContent>
     </Card>
   );
 }
+
+    
