@@ -17,9 +17,12 @@ declare global {
 }
 
 const formSchema = z.object({
-  fullName: z.string().min(3, { message: "El nombre completo es requerido." }),
+  name: z.string().min(3, { message: "El nombre es requerido." }),
   email: z.string().email({ message: "Por favor ingrese un correo electrónico válido." }),
-  phone: z.string().min(9, { message: "El número de teléfono es requerido." }),
+  confirmEmail: z.string().email({ message: "Por favor ingrese un correo electrónico válido." }),
+}).refine((data) => data.email === data.confirmEmail, {
+  message: "Los correos electrónicos no coinciden.",
+  path: ["confirmEmail"],
 });
 
 export function CheckoutForm() {
@@ -27,13 +30,13 @@ export function CheckoutForm() {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      fullName: "",
+      name: "",
       email: "",
-      phone: "",
+      confirmEmail: "",
     },
   });
 
-  const onSubmit = () => {
+  const onSubmit = (values: z.infer<typeof formSchema>) => {
     if (typeof window.fbq === 'function') {
       window.fbq('track', 'InitiateCheckout');
     }
@@ -54,12 +57,12 @@ export function CheckoutForm() {
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
             <FormField
               control={form.control}
-              name="fullName"
+              name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Nombre Completo</FormLabel>
+                  <FormLabel>Nombre</FormLabel>
                   <FormControl>
-                    <Input placeholder="Ej: Maria Gonzalez" {...field} />
+                    <Input placeholder="Ej: Maria" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -80,12 +83,12 @@ export function CheckoutForm() {
             />
             <FormField
               control={form.control}
-              name="phone"
+              name="confirmEmail"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Número de Teléfono</FormLabel>
+                  <FormLabel>Confirma tu Correo Electrónico</FormLabel>
                   <FormControl>
-                    <Input type="tel" placeholder="+56 9 1234 5678" {...field} />
+                    <Input type="email" placeholder="ejemplo@correo.com" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
