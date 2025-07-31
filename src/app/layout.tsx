@@ -4,6 +4,7 @@ import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { Toaster } from "@/components/ui/toaster";
 import Script from 'next/script';
+import Head from 'next/head';
 
 export const metadata: Metadata = {
   title: 'Insight Now',
@@ -17,7 +18,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es">
-      <head>
+      <Head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet" />
@@ -35,8 +36,14 @@ export default function RootLayout({
             fbq('track', 'PageView');
           `}
         </Script>
-      </head>
-      <body className="font-body antialiased bg-background text-foreground flex flex-col min-h-screen">
+      </Head>
+      <body>
+        <noscript>
+            <img height="1" width="1" style={{display:'none'}}
+            src="https://www.facebook.com/tr?id=750099754110675&ev=PageView&noscript=1"
+            alt="facebook pixel"
+            />
+        </noscript>
         <Header />
         <main className="flex-grow">
           {children}
