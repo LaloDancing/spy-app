@@ -103,13 +103,12 @@ export function CheckoutForm() {
                 </Button>
             </form>
           </Form>
-          <div className="mt-4">
+           <div className="mt-4 flex justify-center">
             <Image
-              src="https://controlchat.site/whatspy-4/images/socialproof.png"
-              alt="Social Proof"
-              width={500}
-              height={100}
-              className="mx-auto"
+              src="https://controlchat.site/whatspy-4/images/mercado-pago-logo-vector.png"
+              alt="Mercado Pago Logo"
+              width={150}
+              height={45}
             />
           </div>
         </CardContent>

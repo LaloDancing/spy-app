@@ -1,3 +1,4 @@
+
 import { Lock } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -27,15 +28,6 @@ export function Footer() {
             <a href="mailto:info@controlchat.site" className="text-sm hover:text-primary transition-colors">
               info@controlchat.site
             </a>
-          </div>
-
-          <div>
-            <Image
-              src="https://controlchat.site/whatspy-4/images/mercado-pago-logo-vector.png"
-              alt="Mercado Pago Logo"
-              width={100}
-              height={30}
-            />
           </div>
 
           <div className="text-xs text-gray-500 pt-4 border-t border-gray-200 w-full text-center">

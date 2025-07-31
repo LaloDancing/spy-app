@@ -1,6 +1,8 @@
+
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Star } from 'lucide-react';
+import Image from "next/image";
 
 const testimonialsData = [
   {
@@ -44,6 +46,15 @@ export function Testimonials() {
   return (
     <section>
       <h2 className="text-3xl font-bold text-center mb-8 text-foreground">Lo que dicen nuestros clientes</h2>
+       <div className="mb-8">
+            <Image
+              src="https://controlchat.site/whatspy-4/images/socialproof.png"
+              alt="Social Proof"
+              width={500}
+              height={100}
+              className="mx-auto"
+            />
+        </div>
       <div className="grid grid-cols-1 md:grid-cols-1 gap-6">
         {testimonialsData.map((testimonial, index) => (
           <Card key={index} className="bg-card border-primary/20">
