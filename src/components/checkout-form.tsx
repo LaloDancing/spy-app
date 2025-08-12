@@ -11,6 +11,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { ShoppingBag, Wallet } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import { createPreference } from "@/app/actions";
+import { useState } from "react";
+import { useToast } from "@/hooks/use-toast";
 
 declare global {
   interface Window {
@@ -29,6 +32,8 @@ const formSchema = z.object({
 
 export function CheckoutForm() {
   const router = useRouter();
+  const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -38,11 +43,32 @@ export function CheckoutForm() {
     },
   });
 
-  const onSubmit = (values: z.infer<typeof formSchema>) => {
-    if (typeof window.fbq === 'function') {
-      window.fbq('track', 'InitiateCheckout');
+  const onSubmit = async (values: z.infer<typeof formSchema>) => {
+    setIsSubmitting(true);
+    try {
+      if (typeof window.fbq === 'function') {
+        window.fbq('track', 'InitiateCheckout');
+      }
+      
+      const preferenceUrl = await createPreference({
+        name: values.name,
+        email: values.email,
+      });
+
+      if (preferenceUrl) {
+        router.push(preferenceUrl);
+      } else {
+        throw new Error("No se pudo obtener la URL de pago.");
+      }
+    } catch (error) {
+      console.error("Error creating preference:", error);
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: "Hubo un problema al procesar tu pago. Por favor, intenta de nuevo.",
+      });
+      setIsSubmitting(false);
     }
-    router.push('https://mpago.la/31ciGq9');
   };
 
   return (
@@ -97,9 +123,9 @@ export function CheckoutForm() {
                   </FormItem>
                 )}
               />
-               <Button type="submit" className="w-full bg-[#009EE3] hover:bg-[#009EE3]/90 text-white font-bold py-3 text-lg">
+               <Button type="submit" disabled={isSubmitting} className="w-full bg-[#009EE3] hover:bg-[#009EE3]/90 text-white font-bold py-3 text-lg">
                   <Wallet className="mr-2 h-6 w-6" />
-                  Obtener Aplicación
+                  {isSubmitting ? 'Procesando...' : 'Obtener Aplicación'}
                 </Button>
             </form>
           </Form>
