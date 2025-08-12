@@ -11,7 +11,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { ShoppingBag, Wallet } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { createPreference } from "@/app/actions";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -20,6 +19,9 @@ declare global {
     fbq?: (...args: any[]) => void;
   }
 }
+
+// TODO: Reemplaza esta URL con tu propio Link de Pago de Mercado Pago
+const MERCADO_PAGO_LINK = "https://mpago.la/2Hms2mS";
 
 const formSchema = z.object({
   name: z.string().min(3, { message: "El nombre es requerido." }),
@@ -43,25 +45,18 @@ export function CheckoutForm() {
     },
   });
 
-  const onSubmit = async (values: z.infer<typeof formSchema>) => {
+  const onSubmit = (values: z.infer<typeof formSchema>) => {
     setIsSubmitting(true);
     try {
       if (typeof window.fbq === 'function') {
         window.fbq('track', 'InitiateCheckout');
       }
       
-      const preferenceUrl = await createPreference({
-        name: values.name,
-        email: values.email,
-      });
+      // Redirige directamente al link de pago fijo
+      router.push(MERCADO_PAGO_LINK);
 
-      if (preferenceUrl) {
-        router.push(preferenceUrl);
-      } else {
-        throw new Error("No se pudo obtener la URL de pago.");
-      }
     } catch (error) {
-      console.error("Error creating preference:", error);
+      console.error("Error redirecting to payment link:", error);
       toast({
         variant: "destructive",
         title: "Error",
