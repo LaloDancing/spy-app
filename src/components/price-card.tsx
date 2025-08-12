@@ -19,7 +19,7 @@ export function PriceCard() {
       </CardHeader>
       <CardContent className="flex flex-col flex-grow">
         <div className="flex flex-col items-center justify-center gap-2 my-4 text-center">
-          <span className="text-6xl font-bold text-primary">$11.990</span>
+          <span className="text-6xl font-bold text-primary">$1.000</span>
           <span className="text-2xl text-muted-foreground line-through">$19.980</span>
           <span className="text-sm text-foreground">CLP / Pago único</span>
         </div>

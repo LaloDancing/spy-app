@@ -19,7 +19,7 @@ export async function createPreference(data: { name: string; email: string }) {
             id: 'insight-now-app',
             title: 'Insight Now - Acceso a la Aplicación',
             quantity: 1,
-            unit_price: 11990,
+            unit_price: 1000,
             currency_id: 'CLP',
             description: 'Acceso único y de por vida a la aplicación Insight Now.',
           },
