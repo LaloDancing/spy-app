@@ -37,6 +37,8 @@ export async function createPreference({ name, email }: PayerInfo) {
           pending: 'https://controlchat.site/pending',
         },
         auto_return: 'approved',
+        external_reference: `insight-now-app-${Date.now()}`,
+        notification_url: 'https://controlchat.site/api/webhooks',
       },
     });
     return result;
