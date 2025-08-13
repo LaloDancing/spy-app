@@ -29,7 +29,6 @@ export async function createPreference({ name, email }: PayerInfo) {
           },
         ],
         payer: {
-          name: name,
           email: email,
         },
         back_urls: {
