@@ -14,13 +14,13 @@ export function PriceCard() {
   return (
     <Card className="border-primary border-2 shadow-xl flex flex-col">
       <CardHeader className="items-center text-center pb-4">
-        <Badge className="w-fit bg-destructive text-destructive-foreground mb-4 font-bold py-2 px-4 text-base">-40% DCTO HOY</Badge>
+        <Badge className="w-fit bg-destructive text-destructive-foreground mb-4 font-bold py-2 px-4 text-base">-95% DCTO HOY</Badge>
         <CardTitle className="text-3xl font-extrabold">Luego de pagar recibes el acceso instantáneo a la Aplicación</CardTitle>
         <CardDescription className="text-base text-muted-foreground pt-2">Una vez hecho el pago, aparecerá el acceso a la plataforma de forma instantánea</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col flex-grow">
         <div className="flex flex-col items-center justify-center gap-2 my-4 text-center">
-          <span className="text-6xl font-bold text-primary">$11.990</span>
+          <span className="text-6xl font-bold text-primary">$1.000</span>
           <span className="text-2xl text-muted-foreground line-through">$19.990</span>
           <span className="text-sm text-foreground">CLP / Pago único</span>
         </div>
