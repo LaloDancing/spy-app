@@ -8,7 +8,12 @@ const client = new MercadoPagoConfig({
   options: { timeout: 5000 }
 });
 
-export async function createPreference(email: string) {
+interface PayerInfo {
+  name: string;
+  email: string;
+}
+
+export async function createPreference({ name, email }: PayerInfo) {
   const preference = new Preference(client);
 
   try {
@@ -24,6 +29,7 @@ export async function createPreference(email: string) {
           },
         ],
         payer: {
+          name: name,
           email: email,
         },
         back_urls: {

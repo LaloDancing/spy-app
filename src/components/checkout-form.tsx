@@ -50,7 +50,7 @@ export function CheckoutForm() {
         window.fbq('track', 'InitiateCheckout');
       }
       
-      const preference = await createPreference(values.email);
+      const preference = await createPreference({ name: values.name, email: values.email });
       router.push(preference.init_point);
 
     } catch (error) {
