@@ -48,7 +48,7 @@ export function CheckoutForm() {
 
       const { id } = await createPreference({
         title: "Acceso a Spy App",
-        price: 1000,
+        price: 11990,
         payerEmail: values.email,
         payerName: values.name
       });
