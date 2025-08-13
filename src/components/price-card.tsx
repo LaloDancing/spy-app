@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Check, Star } from 'lucide-react';
@@ -15,7 +16,7 @@ export function PriceCard() {
       <CardHeader className="items-center text-center pb-4">
         <Badge className="w-fit bg-destructive text-destructive-foreground mb-4 font-bold py-2 px-4 text-base">-40% DCTO HOY</Badge>
         <CardTitle className="text-3xl font-extrabold">Luego de pagar recibes el acceso instantáneo a la Aplicación</CardTitle>
-        <CardDescription className="text-base text-muted-foreground pt-2">Un único pago para desbloquear todo el potencial.</CardDescription>
+        <CardDescription className="text-base text-muted-foreground pt-2">Una vez hecho el pago, aparecerá el acceso a la plataforma de forma instantánea</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col flex-grow">
         <div className="flex flex-col items-center justify-center gap-2 my-4 text-center">
