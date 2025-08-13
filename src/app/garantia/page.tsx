@@ -13,7 +13,7 @@ export default function GarantiaPage() {
         </CardHeader>
         <CardContent className="space-y-4 text-muted-foreground prose">
           <p>
-            En Insight Now, estamos comprometidos con tu satisfacción. Creemos firmemente en la calidad y efectividad de nuestra aplicación. Por eso, ofrecemos una garantía de satisfacción total de 7 días.
+            En Spy App, estamos comprometidos con tu satisfacción. Creemos firmemente en la calidad y efectividad de nuestra aplicación. Por eso, ofrecemos una garantía de satisfacción total de 7 días.
           </p>
           <p>
             Si por alguna razón no estás completamente satisfecho con tu compra durante los primeros 7 días después de haberla realizado, te ofrecemos un reembolso completo de tu dinero, sin preguntas.

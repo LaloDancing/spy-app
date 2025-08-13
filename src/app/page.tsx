@@ -23,7 +23,7 @@ export default function Home() {
             frameBorder="0"
             allow="autoplay; fullscreen; picture-in-picture"
             allowFullScreen
-            title="Insight Now App Demo"
+            title="Spy App Demo"
           ></iframe>
         </div>
       </div>

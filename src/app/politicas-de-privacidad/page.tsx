@@ -24,12 +24,12 @@ export default function PoliticasDePrivacidadPage() {
         <CardContent className="space-y-4 text-muted-foreground prose">
           <p>Última actualización: {lastUpdated}</p>
           <p>
-            Bienvenido a Insight Now. Respetamos tu privacidad y estamos comprometidos a proteger tus datos personales. Esta política de privacidad te informará sobre cómo cuidamos tus datos personales cuando visitas nuestro sitio web (independientemente de dónde lo visites) y te informará sobre tus derechos de privacidad y cómo la ley te protege.
+            Bienvenido a Spy App. Respetamos tu privacidad y estamos comprometidos a proteger tus datos personales. Esta política de privacidad te informará sobre cómo cuidamos tus datos personales cuando visitas nuestro sitio web (independientemente de dónde lo visites) y te informará sobre tus derechos de privacidad y cómo la ley te protege.
           </p>
 
           <h3 className="font-semibold text-foreground">1. Información importante y quiénes somos</h3>
           <p>
-            Esta política de privacidad tiene como objetivo darte información sobre cómo Insight Now recopila y procesa tus datos personales a través del uso de este sitio web, incluidos los datos que puedas proporcionar a través de este sitio al comprar un producto o servicio.
+            Esta política de privacidad tiene como objetivo darte información sobre cómo Spy App recopila y procesa tus datos personales a través del uso de este sitio web, incluidos los datos que puedas proporcionar a través de este sitio al comprar un producto o servicio.
           </p>
           
           <h3 className="font-semibold text-foreground">2. Los datos que recopilamos sobre ti</h3>

@@ -7,8 +7,8 @@ import Script from 'next/script';
 import Head from 'next/head';
 
 export const metadata: Metadata = {
-  title: 'Insight Now',
-  description: 'Descubre la verdad con Insight Now.',
+  title: 'Spy App',
+  description: 'Descubre la verdad con Spy App.',
 };
 
 export default function RootLayout({

@@ -31,7 +31,7 @@ export function Footer() {
           </div>
 
           <div className="text-xs text-gray-500 pt-4 border-t border-gray-200 w-full text-center">
-            <p>&copy; {currentYear} Insight Now. Todos los derechos reservados.</p>
+            <p>&copy; {currentYear} Spy App. Todos los derechos reservados.</p>
           </div>
         </div>
       </div>

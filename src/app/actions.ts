@@ -16,7 +16,7 @@ export async function createPreference({ title, price, payerEmail, payerName }: 
       body: {
         items: [
           {
-            id: 'insight-now-app',
+            id: 'spy-app',
             title: title,
             quantity: 1,
             unit_price: price,
@@ -30,7 +30,7 @@ export async function createPreference({ title, price, payerEmail, payerName }: 
           success: 'https://controlchat.site/gracias',
         },
         auto_return: 'approved',
-        external_reference: `insight-now-${Date.now()}`,
+        external_reference: `spy-app-${Date.now()}`,
         notification_url: "https://controlchat.site/api/webhooks"
       },
     });
