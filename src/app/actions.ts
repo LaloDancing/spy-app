@@ -4,7 +4,7 @@
 import { MercadoPagoConfig, Preference } from 'mercadopago';
 
 const client = new MercadoPagoConfig({ 
-  accessToken: 'APP_USR-222466015227407-081201-6d5e42a3ff1516b917ed30f827f52444-403935839',
+  accessToken: 'APP_USR-2008909586216526-081301-6332e80eef85f5c0690e941e03ff8170-403935839',
   options: { timeout: 5000 }
 });
 
