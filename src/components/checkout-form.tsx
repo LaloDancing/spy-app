@@ -1,9 +1,8 @@
 
 "use client";
 
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ShoppingBag, Wallet } from "lucide-react";
+import { ShoppingBag } from "lucide-react";
 import Image from "next/image";
 import Script from "next/script";
 
